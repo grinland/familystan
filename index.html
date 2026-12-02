@@ -10,7 +10,7 @@
     <title>Familystan June 2027</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Onest:wght@400;700&family=Alegreya+Sans:wght@400;700&family=Manrope:wght@400;700&family=Figtree:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Alegreya+Sans:wght@400;700&display=swap">
     <style>
       /* Typography scale adapted from Pico CSS (picocss.com/docs/typography), 18px base */
       * { box-sizing: border-box; }
@@ -33,8 +33,8 @@
         margin: 0;
         background: var(--ivory);
         color: var(--charcoal);
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size: 1rem;
+        font-family: "Alegreya Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 1.1rem;
       }
 
       main {
@@ -61,11 +61,11 @@
         font-size: 1rem;
       }
 
-      /* Alegreya Sans runs small: bump its text 10% */
-      html.font-alegreya body,
-      html.font-alegreya p,
-      html.font-alegreya h4 { font-size: 1.1rem; }
-      html.font-alegreya h3 { font-size: 1.5125rem; }
+      /* Alegreya Sans runs small: text bumped 10% */
+      body,
+      p,
+      h4 { font-size: 1.1rem; }
+      h3 { font-size: 1.5125rem; }
 
       p.about { margin-top: 1.5rem; }
 
@@ -80,11 +80,6 @@
         text-align: right;
       }
 
-      .font-picker {
-        position: fixed; bottom: 1rem; right: 1rem; padding: 0.5rem 0.75rem;
-        background: var(--ivory); border: 1px solid #ccc; border-radius: 0.5rem; font-size: 0.875rem;
-      }
-      .font-picker select { font: inherit; }
 
       .section-subtitle { color: #646b79; }
 
@@ -103,23 +98,6 @@
   </head>
   <body>
     <main>
-      <div class="font-picker"><label>Font (testing) <select id="font-select"><option value="Onest">Onest</option><option value="Alegreya Sans">Alegreya Sans</option><option value="Manrope">Manrope</option><option value="Figtree">Figtree</option></select></label></div>
-      <script>
-        (function () {
-          var sel = document.getElementById("font-select");
-          var saved = localStorage.getItem("familystan-font") || "Onest";
-          function apply(f) {
-            document.body.style.fontFamily = f ? '"' + f + '", system-ui, sans-serif' : "";
-            document.documentElement.classList.toggle("font-alegreya", f === "Alegreya Sans");
-          }
-          if (!sel.querySelector('option[value="' + saved + '"]')) saved = "Onest";
-          sel.value = saved; apply(saved);
-          sel.addEventListener("change", function () {
-            localStorage.setItem("familystan-font", sel.value); apply(sel.value);
-          });
-        })();
-
-      </script>
       <h1>Familystan</h1>
       <p>
         A month-long family gathering at
