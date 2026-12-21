@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
       content="A month-long family gathering at Network School in Astana, Kazakhstan. June 1–28, 2027."
@@ -38,12 +39,31 @@
       * { box-sizing: border-box; }
 
       :root {
+        color-scheme: light dark;
         --ivory: #FFFCF2;
         --charcoal: #252822;
         --teal: #287F85;
         --cerulean: #00AFCA;
         --cerulean-dark: #00788A; /* cerulean darkened for legible links */
         --yellow: #FEC50C;
+
+        --bg: var(--ivory);
+        --text: var(--charcoal);
+        --link: var(--cerulean-dark);
+        --button-bg: var(--cerulean-dark);
+        --button-bg-hover: #006270;
+        --button-text: var(--ivory);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1A1C18;
+          --text: #F2EFE6;
+          --link: #38C6DE;
+          --button-bg: var(--cerulean);
+          --button-bg-hover: #22C2DC;
+          --button-text: #141713;
+        }
       }
 
       html {
@@ -53,8 +73,8 @@
 
       body {
         margin: 0;
-        background: var(--ivory);
-        color: var(--charcoal);
+        background: var(--bg);
+        color: var(--text);
         font-family: "Alegreya Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         font-size: 1.1rem;
       }
@@ -68,7 +88,7 @@
         margin: 0;
         font-weight: 700;
         line-height: 1.125;
-        color: var(--charcoal);
+        color: var(--text);
       }
 
       h1, h2 { font-family: "Fraunces", Georgia, serif; }
@@ -93,7 +113,7 @@
       p.subtitle { font-size: 1.3rem; }
 
       a {
-        color: var(--cerulean-dark);
+        color: var(--link);
         text-decoration: underline;
         text-underline-offset: 0.125rem;
       }
@@ -102,15 +122,15 @@
         display: inline-block;
         margin-top: 0.25rem;
         padding: 0.55rem 1.35rem;
-        background: var(--cerulean-dark);
-        color: var(--ivory);
+        background: var(--button-bg);
+        color: var(--button-text);
         font-weight: 700;
         text-decoration: none;
         border-radius: 0.4rem;
       }
 
       a.join-button:hover {
-        background: #006270;
+        background: var(--button-bg-hover);
       }
 
       .top-nav {
